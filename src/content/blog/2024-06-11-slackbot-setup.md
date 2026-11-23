@@ -5,9 +5,9 @@ pubDate: 2024-06-11
 tags: ['Slack', '슬랙봇']
 ---
 
-슬랙 API 페이지에서 앱을 만들고, 메시지 발송과 이벤트 수신에 필요한 설정을 해봤다.
+슬랙 API 페이지에서 앱을 만들고 기본 설정을 해봤어요. 메시지를 보내는 것과 이벤트를 받는 데 필요한 설정이 각각 있거든요.
 
-먼저 아래 페이지 오른쪽 상단에 your apps로 들어간다. <br/>
+먼저 아래 페이지 오른쪽 상단에 your apps로 들어가요. <br/>
 https://api.slack.com/
 
 
@@ -27,18 +27,18 @@ https://api.slack.com/
 
 
 ## 3. 권한 설정
-- OAuth & Permissions에서 기본 권한으로 `chat:write.public` `chat:write` `channels:history` 3가지를 설정해준다.
+- OAuth & Permissions에서 기본 권한으로 `chat:write.public` `chat:write` `channels:history` 3가지를 설정해줘요.
 
 <center><img src="https://github.com/taeeek7/taeeek7.github.io/assets/141909748/7b94d9f4-ddd7-4048-80a9-16e91f0e1d77" width= "650" height= "500"/></center>
 
 
 ## 4. install to workspace
-- 워크스페이스에 슬랙 앱을 설치한다.
+- 워크스페이스에 슬랙 앱을 설치해요.
 
 <br/>
 <br/>
 
-여기까지 설정하면 봇으로 메시지를 보내거나 기존 메시지를 읽을 수 있다. 특정 이벤트를 받아 처리하려면 아래 설정도 필요하다.
+여기까지 설정하면 봇으로 메시지를 보내거나 기존 메시지를 읽을 수 있어요. 특정 이벤트를 받아 처리하려면 아래 설정도 필요해요.
 <br/>
 <br/>
 
@@ -59,4 +59,4 @@ https://api.slack.com/
 <br/>
 <br/>
 
-이제 메시지 발송과 이벤트 수신을 위한 기본 설정이 끝났다.
+이제 메시지 발송과 이벤트 수신을 위한 기본 설정이 끝났어요.
