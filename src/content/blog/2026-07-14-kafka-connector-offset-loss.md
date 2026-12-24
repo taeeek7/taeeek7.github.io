@@ -2,6 +2,7 @@
 title: 'RUNNING인데 죽어 있었다 — Kafka 커넥터 장애와 조용한 데이터 유실'
 description: 'BigQuery sink 커넥터가 일시적 503 하나에 죽었고, 살리는 과정에서 수만 건이 조용히 사라졌다. "커넥터 RUNNING"이라는 초록불을 믿으면 안 되는 이유, 그리고 "멈춘 시간"이 아니라 "offset"이 유실을 결정한다는 걸 몸으로 배운 기록.'
 pubDate: 2026-07-14
+type: Log
 tags: ['data', 'Kafka', 'kafka-connect', 'CDC', 'BigQuery', 'data engineering', '장애대응']
 ---
 

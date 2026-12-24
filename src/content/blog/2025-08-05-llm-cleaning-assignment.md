@@ -2,6 +2,7 @@
 title: 'LLM한테 청소 배정을 시켜보기'
 description: '매일 아침 수십 명 키퍼에게 수백 개 청소 건을 손으로 배정하던 일. "좋은 배정"을 점수로 정의하고, 옵티마이저를 코드가 아니라 프롬프트로 풀어본 프로토타입. 프롬프트가 v1에서 v4로 진화한 기록.'
 pubDate: 2025-08-05
+type: Log
 tags: ['AI', 'LLM', 'Gemini', 'Architecture', 'prototype']
 ---
 

@@ -2,6 +2,7 @@
 title: '슬랙봇 기본 세팅 가이드'
 description: '슬랙봇을 처음 만들 때 필요한 앱 생성·토큰·권한(Scope) 세팅을 처음부터 정리한 가이드.'
 pubDate: 2024-06-11
+type: Article
 tags: ['Slack', '슬랙봇']
 ---
 

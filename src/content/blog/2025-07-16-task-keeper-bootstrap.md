@@ -2,6 +2,7 @@
 title: '사내 자동화 API 서버, 혼자 밑바닥부터 세우기'
 description: '운영 잡무를 자동화할 내부 API 서버가 필요했다. 팀원 없이 혼자 만들면서, 기능보다 구조와 규칙을 먼저 세운 이야기. 계층 설계·GitOps 배포·비밀 관리·환경 분기까지.'
 pubDate: 2025-07-16
+type: Log
 tags: ['Backend', 'FastAPI', 'Architecture', 'GitOps', 'Infra']
 ---
 

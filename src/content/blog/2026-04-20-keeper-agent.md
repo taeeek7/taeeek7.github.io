@@ -2,6 +2,7 @@
 title: '사내 지식 MCP 서버 구축기 (RAG 걷어낸 사연)'
 description: '사내 정책과 문서들을 AI가 조회할 수 있도록 MCP 서버를 만들며 겪은 우여곡절.'
 pubDate: 2026-04-20
+type: Log
 tags: ['AI', 'RAG', 'MCP', 'LLM', 'Architecture']
 ---
 

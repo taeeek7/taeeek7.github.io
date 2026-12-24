@@ -32,8 +32,7 @@ const pageTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
   (function () {
     try {
       var saved = localStorage.getItem('theme');
-      var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = saved || (sysDark ? 'dark' : 'light');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
     } catch (e) {}
   })();
 </script>

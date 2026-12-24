@@ -2,7 +2,8 @@
 title: '프레임워크 없이 699줄로 현장용 웹앱 만들기'
 description: '키퍼가 현장에서 폰으로 다음 주 근무 가능일을 등록하는 앱. 관리자가 카톡을 받아 손으로 입력하던 루프를 없애는 게 목표였다. React 안 쓰고 바닐라 JS로 간 이유, 로그인 없는 인증 설계, 현장 제약을 아키텍처로 푼 기록.'
 pubDate: 2025-02-10
-tags: ['frontend', 'product', 'architecture', 'side-project']
+type: Log
+tags: ['frontend', 'product', 'Architecture', 'side-project']
 ---
 
 ## 카톡으로 받던 근무 일정

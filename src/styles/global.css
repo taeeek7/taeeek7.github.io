@@ -1,30 +1,19 @@
 :root {
-  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
     'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans KR', sans-serif;
   --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
 
   --bg: #ffffff;
   --bg-soft: #f6f7f9;
-  --text: #1a1a1f;
-  --text-soft: #5a6070;
-  --border: #e6e8ec;
-  --accent: #4f46e5;
-  --accent-soft: #eef0fe;
-  --max-width: 720px;
+  --text: #232321;
+  --text-soft: #686862;
+  --border: #e8e8e4;
+  --accent: #766752;
+  --accent-soft: #f3f0eb;
+  --max-width: 760px;
 }
 
 /* dark palette — applied by system pref (unless forced light) or explicit toggle */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #0e0f13;
-    --bg-soft: #16181e;
-    --text: #e7e9ee;
-    --text-soft: #9aa1b1;
-    --border: #262933;
-    --accent: #8b8bf7;
-    --accent-soft: #1b1d2b;
-  }
-}
 :root[data-theme='dark'] {
   --bg: #0e0f13;
   --bg-soft: #16181e;
@@ -58,7 +47,7 @@ body {
 .wrap {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 28px;
 }
 
 a { color: var(--accent); text-decoration: none; }

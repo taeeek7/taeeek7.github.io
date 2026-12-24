@@ -2,6 +2,7 @@
 title: '안 죽는 잡일 API 만들기 (presigned URL & 세탁 수량)'
 description: '화려하진 않지만 운영엔 꼭 필요한 API들. NCloud Object Storage presigned URL 발급과 세탁 수량 입력. 잡일일수록 부분 실패·입력 검증·멱등성 같은 기본기가 티가 난다.'
 pubDate: 2025-09-01
+type: Log
 tags: ['Backend', 'NCloud', 'FastAPI', 'Architecture']
 ---
 

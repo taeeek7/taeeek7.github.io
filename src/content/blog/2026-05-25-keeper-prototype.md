@@ -2,6 +2,7 @@
 title: '기획 정책 검증을 위한 프로토타입 도입기'
 description: '단순 정책서 대신 클릭할 수 있는 프로토타입을 만들어 기획과 정책을 검증하게 된 과정.'
 pubDate: 2026-05-25
+type: Log
 tags: ['product', 'prototype', 'React', 'AI', 'Architecture']
 ---
 

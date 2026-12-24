@@ -2,6 +2,7 @@
 title: 'dbt Docs를 상시 제공하기까지: git-sync 갱신과 헬스체크 분리'
 description: 'Airflow의 git-sync에 dbt Docs 자동 갱신을 연결하고, 문서 요청 중 반복되던 연결 종료 오류를 헬스체크 분리로 해결한 과정을 정리합니다.'
 pubDate: 2026-10-20
+type: Log
 tags: ['data', 'dbt', 'Airflow', 'Kubernetes', 'data engineering']
 draft: false
 ---

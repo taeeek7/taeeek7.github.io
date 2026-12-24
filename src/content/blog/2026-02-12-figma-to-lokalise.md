@@ -2,7 +2,8 @@
 title: 'Figma에서 Lokalise까지 다국어 번역 키 자동화하기'
 description: '다국어 작업을 위해 Figma에서 텍스트를 추출하고, 키를 생성해 Lokalise에 자동 업로드하는 스킬을 만들어본 기록.'
 pubDate: 2026-02-12
-tags: ['AI', 'i18n', 'Figma', 'automation', 'Skill']
+type: Log
+tags: ['AI', 'i18n', 'Figma', 'Lokalise', 'automation', 'Skill']
 ---
 
 제품에 다국어를 적용하면서 번역 키를 만들고 업로드하는 작업을 스킬로 자동화했어요.

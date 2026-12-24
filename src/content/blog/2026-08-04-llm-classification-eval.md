@@ -2,6 +2,7 @@
 title: 'LLM이 어디서 틀리는지 보이게 만들기'
 description: '이슈 자동분류를 LLM에 맡겼는데, 정확도가 60%인지 90%인지 아무도 모르고 있었다. 측정 체계를 세우고 오분류를 뜯어보니 한 지점에서만 38건이 같은 방식으로 틀리고 있었다.'
 pubDate: 2026-08-04
+type: Article
 tags: ['AI', 'LLM', 'Gemini', 'data', 'BigQuery', 'Redash']
 ---
 

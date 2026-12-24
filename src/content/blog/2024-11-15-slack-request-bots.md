@@ -2,6 +2,7 @@
 title: '이메일·전화로 받던 업무 요청, Slack 봇으로 접수하기'
 description: '요청이 여기저기 흩어져 자꾸 누락됐다. Slack 모달로 접수 → DB → 큐 → Airflow까지 한 줄로 엮으면서, trigger_id 하나를 요청의 평생 주민번호로 삼은 이야기. 그리고 그 과정의 삽질들.'
 pubDate: 2024-11-15
+type: Log
 tags: ['product', 'Slack', 'automation', 'Architecture']
 ---
 

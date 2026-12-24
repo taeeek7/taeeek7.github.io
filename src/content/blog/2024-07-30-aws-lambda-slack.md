@@ -2,6 +2,7 @@
 title: 'AWS Lambda로 슬랙 액션봇 만들기'
 description: '서버 없이 Lambda로 슬랙 인터랙션(버튼·액션)에 응답하는 봇을 만든 기록.'
 pubDate: 2024-07-30
+type: Log
 tags: ['AWS', 'Lambda', 'Slack']
 ---
 

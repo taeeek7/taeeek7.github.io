@@ -2,6 +2,7 @@
 title: 'BigQuery 스캔량 최적화하기'
 description: '정산 시트가 새로고침 한 번에 2.9GB를 스캔했다. 가장 큰 테이블을 의심하고 물리화했는데 절반밖에 안 줄었다. 범인은 크기 순위에서 쳐다보지도 않았던 작은 뷰였고, 원인은 JSON 컬럼 안의 필터 한 줄이었다.'
 pubDate: 2026-08-22
+type: Log
 tags: ['data', 'BigQuery', 'data engineering', 'SQL', 'query optimization']
 ---
 

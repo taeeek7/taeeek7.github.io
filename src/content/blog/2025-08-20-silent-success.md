@@ -2,6 +2,7 @@
 title: '"저장되었습니다" 알림 158개 지우기'
 description: '성공했다고 굳이 알려줄 필요가 있을까? 데이터 하던 내가 UX 라이팅을 뜯어고치고, 10,000개 넘는 문자열을 다국어로 관리하는 체계를 세우며 배운 것.'
 pubDate: 2025-08-20
+type: Log
 tags: ['UX', 'product', 'UX writing', 'i18n', 'Lokalise']
 ---
 

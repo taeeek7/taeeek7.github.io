@@ -2,6 +2,7 @@
 title: '우당탕탕 Airflow 도입 과정'
 description: 'docker-compose로 Airflow를 처음 띄워본 도입기. (2년 뒤 DAG 117개가 됐다.)'
 pubDate: 2024-10-07
+type: Log
 tags: ['data', 'Airflow', 'Docker']
 ---
 

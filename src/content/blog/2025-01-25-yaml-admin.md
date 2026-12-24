@@ -2,6 +2,7 @@
 title: '코드 거의 없이 YAML로 운영 어드민 만들기'
 description: 'React 어드민을 매번 새로 짜는 대신, 화면을 YAML로 선언하는(SDUI) 방식으로 24,000줄짜리 운영 어드민을 지은 이야기. 왜 선언형으로 갔는지, 렌더 엔진이 YAML을 어떻게 화면으로 바꾸는지, 그리고 그 대가로 뭘 치렀는지.'
 pubDate: 2025-01-25
+type: Article
 tags: ['product', 'admin', 'SDUI', 'YAML', 'Architecture']
 ---
 

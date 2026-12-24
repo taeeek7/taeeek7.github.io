@@ -2,6 +2,7 @@
 title: 'Spark와 Dataproc으로 서버 로그 분석 파이프라인 구축하기'
 description: 'GCS의 JSON.gz 로그를 정제해 BigQuery 네이티브 테이블로 적재하는 파이프라인을 만들었습니다. 스키마 설계, DLQ, 날짜 경계, 재실행 전략과 로컬·Dataproc 검증 과정을 소개합니다.'
 pubDate: 2026-08-31
+type: Log
 tags: ['data', 'Spark', 'Dataproc', 'BigQuery', 'Airflow', 'data engineering']
 ---
 

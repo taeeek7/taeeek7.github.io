@@ -2,7 +2,8 @@
 title: '배포를 Git에 맡기고 손 떼기 (ArgoCD GitOps)'
 description: '20개 서비스를 손으로 배포하다 지쳤다. Git을 진실의 원천으로 두고 ArgoCD한테 동기화를 맡긴 기록. 왜 선언적으로 갔는지, Helm으로 20개를 어떻게 똑같이 찍어냈는지, 시크릿을 어떻게 Git에 넣었는지.'
 pubDate: 2025-05-20
-tags: ['infra', 'GitOps', 'Kubernetes', 'ArgoCD', 'Helm', 'SOPS']
+type: Log
+tags: ['Infra', 'GitOps', 'Kubernetes', 'ArgoCD', 'Helm', 'SOPS']
 ---
 
 서비스가 20개쯤 되니 배포 자체가 꽤 큰 일이더라고요. 이미지 빌드하고, 서버 들어가서 매니페스트 고치고, 적용하고, 잘 떴나 확인하고… 환경(live/test/staging)까지 있으니 실수가 안 날 수가 없었어요. 무엇보다 무서운 건 "test에 넣을 걸 live에 넣는" 사고였어요. 손으로 하는 배포는 사람이 피곤한 밤에 특히 위험했어요.

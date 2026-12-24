@@ -2,6 +2,7 @@
 title: 'GitHub Actions로 AWS EC2 배포 자동화하기'
 description: '푸시하면 알아서 EC2에 배포되게. GitHub Actions로 배포 파이프라인을 짠 기록.'
 pubDate: 2024-07-29
+type: Log
 tags: ['CI/CD', 'AWS', 'GitHub Actions']
 ---
 

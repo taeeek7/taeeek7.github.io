@@ -2,6 +2,7 @@
 title: 'slack_bolt로 슬랙봇 만들기'
 description: 'Slack Bolt 라이브러리로 실제 동작하는 슬랙봇을 만들어본 기록.'
 pubDate: 2024-06-11
+type: Article
 tags: ['Slack', 'Python', '슬랙봇']
 ---
 

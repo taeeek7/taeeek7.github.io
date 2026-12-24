@@ -2,6 +2,7 @@
 title: 'Airflow와 dbt로 데이터 변환과 품질 검증을 함께 관리하기'
 description: '흩어진 SQL과 업무 기준을 dbt 프로젝트로 모으고 Airflow와 연결했습니다. 고객사 업무 요청을 첫 모델로 선택한 배경부터 계층 설계, manifest 기반 실행, 테스트 서버 검증까지 정리합니다.'
 pubDate: 2026-09-14
+type: Log
 tags: ['data', 'dbt', 'Airflow', 'BigQuery', 'data engineering']
 ---
 

@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+interface Props { posts: CollectionEntry<'blog'>[]; filter?: boolean; limit?: number }
+const { posts, filter = false, limit } = Astro.props;
+const counts = Object.fromEntries(['Log', 'Article', 'Note'].map((kind) => [kind, posts.filter((post) => post.data.type === kind).length]));
+---
+<div class="post-list" data-limit={limit}>
+  {filter && <div class="filters" aria-label="글 종류">
+    <button type="button" data-filter="all" aria-pressed="true">전체 <span>{posts.length}</span></button>
+    {['Log', 'Article', 'Note'].map((kind) => <button type="button" data-filter={kind} aria-pressed="false">{kind} <span>{counts[kind]}</span></button>)}
+  </div>}
+  {filter && <p class="filter-description" hidden></p>}
+  <ul>
+    {posts.map((post, index) => <li data-kind={post.data.type} hidden={limit !== undefined && index >= limit}>
+      <a href={`/blog/${post.id}/`}>
+        <span class="meta"><FormattedDate date={post.data.pubDate} /> <span>{post.data.type}</span></span>
+        <span class="title">{post.data.title}</span>
+        <span class="description">{post.data.description}</span>
+      </a>
+    </li>)}
+  </ul>
+  {filter && <p class="empty" hidden>해당 종류의 글이 아직 없습니다.</p>}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.post-list').forEach((list) => {
+    const buttons = list.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const posts = list.querySelectorAll<HTMLElement>('[data-kind]');
+    const limit = Number(list.dataset.limit) || Infinity;
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      const descriptions: Record<string, string> = {
+        Log: '일하면서 겪은 문제와 해결 과정을 기록합니다.',
+        Article: '직접 써 본 기술과 프로젝트 경험을 정리합니다.',
+        Note: '읽고 보고 들으며 떠오른 생각을 적습니다.',
+      };
+      const description = list.querySelector<HTMLElement>('.filter-description');
+      if (description) {
+        description.textContent = descriptions[button.dataset.filter ?? ''] ?? '';
+        description.hidden = !description.textContent;
+      }
+      let visible = 0;
+      posts.forEach((post) => {
+        const matches = button.dataset.filter === 'all' || post.dataset.kind === button.dataset.filter;
+        post.hidden = !matches || visible >= limit;
+        if (matches) visible++;
+      });
+      const empty = list.querySelector<HTMLElement>('.empty');
+      if (empty) empty.hidden = visible > 0;
+    }));
+  });
+</script>
+<style>
+  .filters { display: flex; gap: 1.5rem; border-bottom: 1px solid var(--border); margin-top: 1.75rem; }
+  button { font: inherit; font-size: .8rem; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--text-soft); cursor: pointer; padding: 0 0 .8rem; }
+  button[aria-pressed='true'] { color: var(--text); border-color: var(--text); }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { border-bottom: 1px solid var(--border); }
+  li[hidden] { display: none; }
+  li a { display: block; color: var(--text); padding: 2rem 0; }
+  li a:hover { text-decoration: none; }
+  li a:hover .title { color: var(--accent); }
+  .meta { display: flex; gap: .75rem; color: var(--text-soft); font-size: .75rem; }
+  .title { display: block; font-size: 1.25rem; font-weight: 700; line-height: 1.4; letter-spacing: -.035em; margin: .55rem 0; }
+  .filter-description { color: var(--text-soft); font-size: .85rem; line-height: 1.7; margin: 1.25rem 0 0; }
+  .filter-description[hidden] { display: none; }
+  .description, .empty { color: var(--text-soft); font-size: .9rem; line-height: 1.7; }
+  .empty { margin-top: 1.5rem; }
+</style>

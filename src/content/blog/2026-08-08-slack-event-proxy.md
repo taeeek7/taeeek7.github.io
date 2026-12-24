@@ -2,6 +2,7 @@
 title: '실행 99%가 버려질 메시지였다 — n8n 앞에 프록시 한 장'
 description: 'n8n 월 실행 한도를 워크플로우 하나가 다 먹고 있었다. 필터는 이미 있었는데, 하필 과금이 시작된 다음에 돌고 있었다. 필터를 n8n 앞의 Lambda로 옮긴 기록.'
 pubDate: 2026-08-08
+type: Log
 tags: ['automation', 'n8n', 'AWS', 'Lambda', 'Slack', 'Architecture']
 ---
 

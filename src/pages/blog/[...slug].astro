@@ -12,16 +12,19 @@ export async function getStaticPaths() {
       post,
       older: posts[i + 1] ?? null, // 시간상 이전 글
       newer: posts[i - 1] ?? null, // 시간상 다음 글
+      series: ['2026-09-14-dbt-adoption', '2026-10-20-dbt-docs-always-on-healthcheck'].includes(post.id)
+        ? posts.filter((p) => ['2026-09-14-dbt-adoption', '2026-10-20-dbt-docs-always-on-healthcheck'].includes(p.id)).sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf())
+        : [],
     },
   }));
 }
 
-const { post, older, newer } = Astro.props;
+const { post, older, newer, series } = Astro.props;
 const { Content } = await render(post);
 
 const link = (p: any) => (p ? { slug: p.id, title: p.data.title } : null);
 ---
 
-<BlogPost {...post.data} older={link(older)} newer={link(newer)}>
+<BlogPost {...post.data} older={link(older)} newer={link(newer)} series={series.map(link)} currentSlug={post.id}>
   <Content />
 </BlogPost>
