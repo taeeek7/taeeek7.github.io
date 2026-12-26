@@ -1,6 +1,7 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
+import ImageViewer from '../components/ImageViewer.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { tagSlug } from '../utils';
@@ -76,6 +77,29 @@ const { title, description, pubDate, updatedDate, tags = [], older, newer, serie
       </article>
     </main>
     <Footer />
+    <ImageViewer />
+    <script>
+      const blocks = document.querySelectorAll<HTMLElement>('.mermaid-source');
+      if (blocks.length) {
+        await document.fonts.ready;
+        const { default: mermaid } = await import('mermaid');
+        mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', fontFamily: 'Pretendard Variable, Pretendard, sans-serif', theme: 'neutral' });
+        for (const [index, block] of Array.from(blocks).entries()) {
+          try {
+            const { svg } = await mermaid.render(`mermaid-diagram-${index}`, block.textContent ?? '');
+            const container = document.createElement('div');
+            container.className = 'mermaid-diagram';
+            container.setAttribute('tabindex', '0');
+            container.setAttribute('role', 'region');
+            container.setAttribute('aria-label', '다이어그램');
+            container.innerHTML = svg;
+            block.replaceWith(container);
+          } catch (error) {
+            console.error('Mermaid rendering failed', error);
+          }
+        }
+      }
+    </script>
 
     <style>
       .back { display: inline-block; margin-top: 3rem; color: var(--text-soft); font-size: 0.85rem; }

@@ -1,0 +1,73 @@
+<dialog class="viewer" aria-label="이미지 확대 보기">
+  <div class="viewer-tools"><button type="button" data-action="out" aria-label="축소">−</button><button type="button" data-action="reset">초기화</button><button type="button" data-action="in" aria-label="확대">+</button><button type="button" data-action="close" aria-label="닫기">닫기</button></div>
+  <div class="viewer-stage"><div class="viewer-object"></div></div>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.viewer');
+  const content = document.querySelector<HTMLElement>('.content');
+  if (dialog && content) {
+    const stage = dialog.querySelector<HTMLElement>('.viewer-stage')!;
+    const object = dialog.querySelector<HTMLElement>('.viewer-object')!;
+    let trigger: HTMLElement | SVGElement | null = null;
+    let scale = 1, x = 0, y = 0;
+    const pointers = new Map<number, { x: number; y: number }>();
+    let distance = 0;
+    let gestureMoved = false;
+    const update = () => { object.style.transform = `translate(${x}px, ${y}px) scale(${scale})`; };
+    const zoom = (factor: number) => { scale = Math.max(0.5, Math.min(8, scale * factor)); update(); };
+    const reset = () => { scale = 1; x = 0; y = 0; update(); };
+    const findTarget = (node: EventTarget | null) => {
+      if (!(node instanceof Element) || node.closest('a, button')) return null;
+      const target = node.closest('img, .mermaid-diagram svg, .content > svg, .content p > svg');
+      return target && content.contains(target) ? target : null;
+    };
+    const prepare = () => content.querySelectorAll('img, .mermaid-diagram svg, :scope > svg, p > svg').forEach((el) => {
+      if (el.closest('a, button') || el.hasAttribute('data-viewer-ready')) return;
+      el.setAttribute('data-viewer-ready', ''); el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); el.setAttribute('aria-label', '이미지 확대 보기');
+    });
+    const open = (target: Element) => {
+      trigger = target as HTMLElement | SVGElement;
+      object.replaceChildren();
+      if (target instanceof HTMLImageElement) {
+        const img = document.createElement('img'); img.src = target.currentSrc || target.src; img.alt = target.alt; object.append(img);
+      } else {
+        const svg = target.cloneNode(true) as SVGElement;
+        svg.removeAttribute('width'); svg.removeAttribute('height'); svg.removeAttribute('style'); svg.removeAttribute('tabindex'); svg.removeAttribute('role'); svg.removeAttribute('data-viewer-ready');
+        object.append(svg);
+      }
+      reset(); dialog.showModal(); dialog.querySelector<HTMLButtonElement>('[data-action="close"]')?.focus();
+    };
+    prepare(); new MutationObserver(prepare).observe(content, { childList: true, subtree: true });
+    content.addEventListener('click', (e) => { const target = findTarget(e.target); if (target) open(target); });
+    content.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; const target = findTarget(e.target); if (target) { e.preventDefault(); open(target); } });
+    dialog.addEventListener('click', (e) => {
+      const action = (e.target as Element).closest<HTMLButtonElement>('[data-action]')?.dataset.action;
+      if (action === 'close' || ((e.target === dialog || e.target === stage) && !gestureMoved)) dialog.close();
+      gestureMoved = false;
+      if (action === 'in') zoom(1.25); if (action === 'out') zoom(0.8); if (action === 'reset') reset();
+    });
+    dialog.addEventListener('close', () => { pointers.clear(); trigger?.focus(); });
+    stage.addEventListener('wheel', (e) => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.12 : 1 / 1.12); }, { passive: false });
+    stage.addEventListener('pointerdown', (e) => { if (!pointers.size) gestureMoved = false; pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); stage.setPointerCapture(e.pointerId); distance = 0; });
+    stage.addEventListener('pointermove', (e) => {
+      const previous = pointers.get(e.pointerId); if (!previous) return;
+      if (Math.abs(e.clientX - previous.x) + Math.abs(e.clientY - previous.y) > 1) gestureMoved = true;
+      if (pointers.size === 1) { x += e.clientX - previous.x; y += e.clientY - previous.y; }
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 2) { const [a, b] = Array.from(pointers.values()); const next = Math.hypot(a.x - b.x, a.y - b.y); if (distance) scale = Math.max(0.5, Math.min(8, scale * next / distance)); distance = next; }
+      update();
+    });
+    const release = (e: PointerEvent) => { pointers.delete(e.pointerId); distance = 0; };
+    stage.addEventListener('pointerup', release); stage.addEventListener('pointercancel', release);
+  }
+</script>
+<style>
+  .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: rgba(20, 20, 20, .94); color: white; overflow: hidden; }
+  .viewer::backdrop { background: rgba(0, 0, 0, .85); }
+  .viewer-tools { position: absolute; z-index: 1; right: 1rem; top: 1rem; display: flex; gap: .5rem; }
+  .viewer-tools button { font: inherit; color: white; background: #333; border: 1px solid #777; border-radius: 6px; padding: .4rem .7rem; cursor: pointer; }
+  .viewer-stage { width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: grab; }
+  .viewer-object { display: grid; place-items: center; width: min(90vw, 1200px); height: 85dvh; transform-origin: center; pointer-events: auto; }
+  .viewer-object :global(img), .viewer-object :global(svg) { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+  .viewer-object :global(svg) { width: 100%; height: 100%; }
+</style>

@@ -94,3 +94,8 @@ th { background: var(--bg-soft); }
 hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 
 .table-scroll { overflow-x: auto; }
+
+.mermaid-diagram { overflow-x: auto; margin: 1.5rem 0; }
+.mermaid-diagram svg { display: block; max-width: none; height: auto; min-width: 600px; }
+
+.content img:not(a img), .content svg[data-viewer-ready] { cursor: zoom-in; }
