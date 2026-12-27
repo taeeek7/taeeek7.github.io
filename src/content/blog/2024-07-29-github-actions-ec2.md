@@ -1,16 +1,14 @@
 ---
 title: 'GitHub Actions로 AWS EC2 배포 자동화하기'
-description: '푸시하면 알아서 EC2에 배포되게. GitHub Actions로 배포 파이프라인을 짠 기록.'
+description: 'GitHub Actions로 EC2 배포를 자동화하고 SSH 접속 오류를 해결한 과정을 기록한다.'
 pubDate: 2024-07-29
 type: Log
 tags: ['CI/CD', 'AWS', 'GitHub Actions']
 ---
 
-현재 회사에서 사용 중인 파이썬 기반의 업무자동화 기능은 AWS EC2 인스턴스에 배포하고 있어요.
+파이썬 기반 업무 자동화 기능을 AWS EC2에 배포할 때마다 서버에 접속해 GitHub에 올린 코드를 직접 pull해야 했다. 반복 작업을 줄이기 위해 GitHub Actions로 배포를 자동화했다.
 
-배포할 때마다 EC2에 접속해서 Github에 push한 소스코드를 직접 pull해야 했거든요. 같은 작업을 반복하고 있어서 Github Actions로 자동화해봤어요.
-
-지금 배포하는 건 규모가 작은 업무자동화 기능이에요. 도커나 쿠버네티스로 옮기기 전에, 기존 배포 방식을 유지하면서 Github Actions부터 익혀보기로 했어요.
+대상은 규모가 작은 업무 자동화 기능이다. Docker나 Kubernetes로 옮기기 전에 기존 배포 방식을 유지하면서 GitHub Actions부터 익혀보기로 했다.
 
 ### Github Actions란?
  >GitHub Actions는 GitHub에서 제공하는 CI/CD(Continuous Integration/Continuous Deployment) 서비스<br/>
@@ -110,9 +108,9 @@ sudo service ssh restart
 ```
 
 
-ssh 접근에 계속 실패해서 한참 헤맸는데, 알고 보니 다른 private key를 넣었더라고요. EC2 인스턴스 생성 시 적용한 보안 키페어의 내용을 secrets에 정확히 붙여넣어야 함!
+SSH 접속이 계속 실패한 원인은 다른 private key를 입력한 것이었다. EC2 인스턴스를 생성할 때 적용한 키페어의 내용을 secrets에 입력해야 한다.
 
-키를 수정한 뒤에는 자동으로 pull되는 것을 확인했어요.
+키를 수정한 뒤 자동으로 pull되는 것을 확인했다.
 
 
 
