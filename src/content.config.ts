@@ -1,9 +1,9 @@
-import { glob } from 'astro/loaders';
+import { blogGlob } from './loaders/blog-glob';
 import { defineCollection, z } from 'astro:content';
 
 const blog = defineCollection({
   // Load markdown/mdx from src/content/blog/
-  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+  loader: blogGlob(),
   schema: z.object({
     title: z.string(),
     description: z.string(),
