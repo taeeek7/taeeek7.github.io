@@ -20,7 +20,7 @@ https://api.slack.com/
 - Create New App 선택
 - create an app > from scratch 선택
 
-<center><img src="https://github.com/taeeek7/taeeek7.github.io/assets/141909748/9e32488f-be83-4a48-8aa8-c09666829109" width= "600" height= "500"/></center>
+<center><img src="/images/blog/2024-06-11-slackbot-setup/create-app.png" width= "600" height= "500"/></center>
 
 ## 2. app name 설정
 - 마음에 드는 이름으로 앱 이름 설정
@@ -32,7 +32,7 @@ https://api.slack.com/
 ## 3. 권한 설정
 - OAuth & Permissions에서 기본 권한으로 `chat:write.public` `chat:write` `channels:history` 3가지를 설정합니다.
 
-<center><img src="https://github.com/taeeek7/taeeek7.github.io/assets/141909748/7b94d9f4-ddd7-4048-80a9-16e91f0e1d77" width= "650" height= "500"/></center>
+<center><img src="/images/blog/2024-06-11-slackbot-setup/bot-token-scopes.png" width= "650" height= "500"/></center>
 
 
 ## 4. install to workspace
@@ -50,11 +50,11 @@ https://api.slack.com/
 1. Basic Information > App-Level Tokens > Generate Token and Scopes 클릭
 2. 토큰 이름 작성 후 기본 옵션 설정
     - `connections:write`
-    <center><img src="https://github.com/taeeek7/taeeek7.github.io/assets/141909748/4822fe06-4c28-489f-b0b0-1ed11347fcde" width= "450" height= "450"/></center>
+    <center><img src="/images/blog/2024-06-11-slackbot-setup/app-level-token.png" width= "450" height= "450"/></center>
 3. Socket Mode > Enable Socket Mode 체크 설정
 4. Event Subscriptions > Enable Events 체크 설정
     - `message.channels` 권한 부여
-    <center><img src="https://github.com/taeeek7/taeeek7.github.io/assets/141909748/188fef84-f8aa-4c26-a140-38dc3ea21007" width= "600" height= "300"/></center>
+    <center><img src="/images/blog/2024-06-11-slackbot-setup/bot-events.png" width= "600" height= "300"/></center>
 
 
 <br/>
