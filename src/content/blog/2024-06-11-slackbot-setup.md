@@ -6,9 +6,11 @@ type: Article
 tags: ['Slack', '슬랙봇']
 ---
 
-슬랙봇으로 메시지를 보내고 이벤트를 받으려면 앱 생성과 권한 설정이 필요하다. Slack API 페이지에서 앱을 만들고 두 기능에 필요한 설정을 정리했다.
+안녕하세요.
 
-먼저 아래 페이지 오른쪽 상단의 your apps로 들어간다. <br/>
+슬랙봇으로 메시지를 보내고 이벤트를 받기 위해 Slack API에서 앱을 만들고 권한을 설정하는 과정을 정리했습니다.
+
+먼저 아래 페이지 오른쪽 상단의 your apps로 들어갑니다. <br/>
 https://api.slack.com/
 
 
@@ -28,18 +30,18 @@ https://api.slack.com/
 
 
 ## 3. 권한 설정
-- OAuth & Permissions에서 기본 권한으로 `chat:write.public` `chat:write` `channels:history` 3가지를 설정한다.
+- OAuth & Permissions에서 기본 권한으로 `chat:write.public` `chat:write` `channels:history` 3가지를 설정합니다.
 
 <center><img src="https://github.com/taeeek7/taeeek7.github.io/assets/141909748/7b94d9f4-ddd7-4048-80a9-16e91f0e1d77" width= "650" height= "500"/></center>
 
 
 ## 4. install to workspace
-- 워크스페이스에 슬랙 앱을 설치한다.
+- 워크스페이스에 슬랙 앱을 설치합니다.
 
 <br/>
 <br/>
 
-여기까지 설정하면 봇으로 메시지를 보내거나 기존 메시지를 읽을 수 있다. 특정 이벤트를 받아 처리하려면 아래 설정도 필요하다.
+여기까지 설정하면 봇으로 메시지를 보내거나 기존 메시지를 읽을 수 있습니다. 특정 이벤트를 받아 처리하려면 아래 설정도 필요합니다.
 <br/>
 <br/>
 
@@ -60,4 +62,4 @@ https://api.slack.com/
 <br/>
 <br/>
 
-여기까지 메시지 발송과 이벤트 수신을 위한 기본 설정을 마쳤다.
+여기까지 메시지 발송과 이벤트 수신을 위한 기본 설정을 마쳤습니다.

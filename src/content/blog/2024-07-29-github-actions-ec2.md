@@ -6,9 +6,13 @@ type: Log
 tags: ['CI/CD', 'AWS', 'GitHub Actions']
 ---
 
-파이썬 기반 업무 자동화 기능을 AWS EC2에 배포할 때마다 서버에 접속해 GitHub에 올린 코드를 직접 pull해야 했다. 반복 작업을 줄이기 위해 GitHub Actions로 배포를 자동화했다.
+안녕하세요.
 
-대상은 규모가 작은 업무 자동화 기능이다. Docker나 Kubernetes로 옮기기 전에 기존 배포 방식을 유지하면서 GitHub Actions부터 익혀보기로 했다.
+GitHub Actions로 AWS EC2 배포를 자동화하고 SSH 접속 오류를 해결한 과정을 정리했습니다.
+
+파이썬 기반 업무 자동화 기능을 AWS EC2에 배포할 때마다 서버에 접속해 GitHub에 올린 코드를 직접 pull해야 했습니다. 반복 작업을 줄이기 위해 GitHub Actions로 배포를 자동화했습니다.
+
+대상은 규모가 작은 업무 자동화 기능입니다. Docker나 Kubernetes로 옮기기 전에 기존 배포 방식을 유지하면서 GitHub Actions부터 익혀보기로 했습니다.
 
 ### Github Actions란?
  >GitHub Actions는 GitHub에서 제공하는 CI/CD(Continuous Integration/Continuous Deployment) 서비스<br/>
@@ -108,9 +112,9 @@ sudo service ssh restart
 ```
 
 
-SSH 접속이 계속 실패한 원인은 다른 private key를 입력한 것이었다. EC2 인스턴스를 생성할 때 적용한 키페어의 내용을 secrets에 입력해야 한다.
+SSH 접속이 계속 실패한 원인은 다른 private key를 입력한 것이었습니다. EC2 인스턴스를 생성할 때 적용한 키페어의 내용을 secrets에 입력해야 합니다.
 
-키를 수정한 뒤 자동으로 pull되는 것을 확인했다.
+키를 수정한 뒤 자동으로 pull되는 것을 확인했습니다.
 
 
 
